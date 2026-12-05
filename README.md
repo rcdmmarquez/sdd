@@ -241,3 +241,7 @@ Cada passo também roda sozinho:
 | `/pre-push` → `push` | Roda o que o CI roda, sobe, acompanha o CI e reconcilia a doc |
 
 Agentes incluídos: `implementador`, `revisor`, `tester`.
+
+## Sugestões
+
+Achou um problema ou tem uma ideia? Abra uma [issue](https://github.com/rcdmmarquez/sdd/issues). Este repositório é mantido só pelo autor: pull requests não são aceitos.
