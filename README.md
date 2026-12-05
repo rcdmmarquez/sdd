@@ -32,16 +32,16 @@ O estado fica em `docs/sdd/estado.md`.
 
 ## O fluxo
 
-| Passo | Comando | O que faz | Você aprova? |
+| Passo | Etapa | O que faz | Você aprova? |
 |---|---|---|---|
-| 0 | `/sdd` | Prepara o terreno: lê o projeto (ou cria do zero), escolhe a stack, deixa os portões verdes | — |
-| 1 | `/sdd` | Mapa: quebra o objetivo em frentes que você usa uma a uma | ordem e corte |
+| 0 | Preparar | Lê o projeto (ou cria do zero), escolhe a stack, deixa os portões verdes | — |
+| 1 | Mapa | Quebra o objetivo em frentes que você usa uma a uma | ordem e corte |
 | 2 | `/spec` | Spec da frente como lista de asserções verificáveis | a spec |
 | 3 | `/plan` | Plano que abre com o bloco `goal`, em fatias por risco com prova declarada | — |
 | 4 | `/implant` | Executa o plano fase a fase: implementador → portões → revisão adversarial → correção, até o "pronto quando" | — |
 | 5 | `/code-review` | Olhar final sobre a frente; achado aceito vira teste antes do conserto | — |
 | 6 | `/test` | Testes de cenário sobre o que entrou | — |
-| 7 | commit | Um por frente, com os portões verdes. Falta frente? Volta pro passo 2 | — |
+| 7 | Commit | Um por frente, com os portões verdes. Falta frente? Volta pro passo 2 | — |
 | 8 | `/pre-push` | Roda o que o CI roda sobre tudo que ainda não subiu | — |
 | 9 | `push` | Sobe, acompanha o CI até verde e atualiza a doc no tempo morto | o push |
 
