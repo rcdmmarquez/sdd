@@ -249,3 +249,5 @@ Achou um problema ou tem uma ideia? Abra uma [issue](https://github.com/rcdmmarq
 ## Licença
 
 Uso permitido: baixar, instalar e usar. Modificar, redistribuir ou vender não é permitido. Veja [LICENSE](LICENSE).
+
+Quatro skills são adaptadas de [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills), sob licença MIT: veja [NOTICE](NOTICE).
