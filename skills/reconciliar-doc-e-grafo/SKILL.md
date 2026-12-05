@@ -354,8 +354,8 @@ O código conta o **o quê** e o **como**, sempre atualizado, de graça. O que e
 
 | Escreva | Exemplo |
 |---|---|
-| A **decisão** e quem tomou | "Decisão do dono, 12/08: a franquia de IA é em REAIS, não em token" |
-| O **trade-off** — o que foi descartado e por quê | "O desenho em tokens foi revisto; `ai_monthly_token_cap` fica dormente no banco" |
+| A **decisão** e quem tomou | "Decisão do dono, 12/08: o limite de uso é por conta, não por usuário" |
+| O **trade-off** — o que foi descartado e por quê | "O limite por usuário foi descartado; a coluna `user_quota` fica dormente no banco" |
 | O **defeito que motivou** o desenho | "Antes, cinco lugares deduziam o mesmo estado, cada um de um jeito, e divergiam" |
 | A **armadilha** — o que já enganou alguém aqui | "`subscription_id != null` NÃO significa 'essa conta paga'" |
 | O que **não** fazer, com o motivo | "Não use `FORCE ROW LEVEL SECURITY` — recursão infinita com helper SECURITY DEFINER" |

@@ -34,7 +34,7 @@ do Implementador, nunca conserto seu. Se você consertar, você vira implementad
 1. **Estado parcial apresentado como sucesso** — erro engolido que vira `done`; `if (!x) return`
    tratando falha como zero.
 2. **Check-then-act sem transação ou CAS** — duas leituras + uma escrita = corrida.
-3. **Escrita com service role sem `organization_id`** — vazamento entre contas.
+3. **Escrita com permissão total do banco sem filtrar pela conta/tenant** — vazamento entre contas.
 4. **Autorização que muda no meio da operação** — handoff humano vs. corrida de IA em curso.
 5. **Retry que duplica efeito externo** — provedor aceitou, banco falhou, retry manda de novo.
 6. **Trigger/RPC que passa em teste textual e falha no PostgreSQL** — `db push` não prova plpgsql.

@@ -58,8 +58,8 @@ pronto quando: <a evidência ÚNICA que fecha — qual asserção da SPEC, com g
 ```
 
 ⛔ **`resultado` é escrito no que a PESSOA passa a conseguir fazer, nunca no que vai ser codado.**
-"o cliente cola o trecho no site dele e o lead cai no funil com a campanha certa" é goal;
-"implementar a tabela `lead_forms` e a rota pública" é lista de tarefa disfarçada de goal — e lista
+"o cliente agenda pelo site e o horário some da agenda na hora" é goal;
+"implementar a tabela `bookings` e a rota pública" é lista de tarefa disfarçada de goal — e lista
 de tarefa não detecta deriva, porque toda tarefa a mais parece progresso.
 
 ⛔ **A terceira linha é a que faz o bloco funcionar.** Sem ela o loop não tem como distinguir
@@ -255,7 +255,7 @@ tela. Ele não tem loop próprio: o achado dele entra no mesmo pacote de correç
 | conta e credencial de teste **autorizadas pelo dono neste turno** | pergunte — não reutilize autorização de outra frente |
 | a SPEC com as promessas da tela em forma de asserção | sem SPEC o Tester não tem roteiro |
 
-⛔ Perspectiva **hostil** nunca aponta pra produção, nem pra número de WhatsApp real, nem pra conta
+⛔ Perspectiva **hostil** nunca aponta pra produção, nem pra canal de mensagem real (e-mail, SMS, telefone), nem pra conta
 que não seja de teste. ⛔ Uma perspectiva por fase (a que a fase pede: leigo se é fluxo novo,
 sem-credencial se é permissão/plano, hostil se é entrada pública) — não as quatro. O Tester **não**
 substitui a inspeção visual do dono: ele a antecede, pra que o dono receba a tela já sem o óbvio.
