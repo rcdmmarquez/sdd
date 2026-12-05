@@ -24,9 +24,9 @@ Retomar numa sessão nova: `/sdd continuar`.
 | Fase | O que faz | Você aprova? |
 |---|---|---|
 | 0. Preparar | Lê o projeto (ou cria do zero), escolhe a stack, deixa os portões de verificação verdes | — |
-| 1. Mapa | Quebra o objetivo em frentes que você consegue usar uma a uma | ✅ a ordem e o corte |
-| 2. Cada frente | spec → plano → implantação (com revisão adversarial) → code review → testes → commit | ✅ só a spec |
-| 3. Entrega | Roda o que o CI roda e sobe pro repositório | ✅ o push |
+| 1. Mapa | Quebra o objetivo em frentes que você consegue usar uma a uma | a ordem e o corte |
+| 2. Cada frente | spec → plano → implantação (com revisão adversarial) → code review → testes → commit | só a spec |
+| 3. Entrega | Roda o que o CI roda e sobe pro repositório | o push |
 
 O estado fica em `docs/sdd/estado.md`.
 
@@ -35,15 +35,15 @@ O estado fica em `docs/sdd/estado.md`.
 | Passo | Comando | O que faz | Você aprova? |
 |---|---|---|---|
 | 0 | `/sdd` | Prepara o terreno: lê o projeto (ou cria do zero), escolhe a stack, deixa os portões verdes | — |
-| 1 | `/sdd` | Mapa: quebra o objetivo em frentes que você usa uma a uma | ✅ ordem e corte |
-| 2 | `/spec` | Spec da frente como lista de asserções verificáveis | ✅ a spec |
+| 1 | `/sdd` | Mapa: quebra o objetivo em frentes que você usa uma a uma | ordem e corte |
+| 2 | `/spec` | Spec da frente como lista de asserções verificáveis | a spec |
 | 3 | `/plan` | Plano que abre com o bloco `goal`, em fatias por risco com prova declarada | — |
 | 4 | `/implant` | Executa o plano fase a fase: implementador → portões → revisão adversarial → correção, até o "pronto quando" | — |
 | 5 | `/code-review` | Olhar final sobre a frente; achado aceito vira teste antes do conserto | — |
 | 6 | `/test` | Testes de cenário sobre o que entrou | — |
 | 7 | commit | Um por frente, com os portões verdes. Falta frente? Volta pro passo 2 | — |
 | 8 | `/pre-push` | Roda o que o CI roda sobre tudo que ainda não subiu | — |
-| 9 | `push` | Sobe, acompanha o CI até verde e atualiza a doc no tempo morto | ✅ o push |
+| 9 | `push` | Sobe, acompanha o CI até verde e atualiza a doc no tempo morto | o push |
 
 ### Fluxo desenhado
 
@@ -56,13 +56,13 @@ flowchart TD
     end
 
     P0 --> M["1 · Mapa de frentes<br/>fatias que você usa uma a uma"]
-    M --> C1{{"✅ Você aprova<br/>ordem e corte"}}
+    M --> C1{{"Você aprova<br/>ordem e corte"}}
     C1 -- ajustar --> M
     C1 -- ok --> S
 
     subgraph F2["2 · Para cada frente"]
         direction TB
-        S["/spec<br/>asserções verificáveis"] --> C2{{"✅ Você aprova<br/>a spec"}}
+        S["/spec<br/>asserções verificáveis"] --> C2{{"Você aprova<br/>a spec"}}
         C2 -- ajustar --> S
         C2 -- ok --> PL["/plan<br/>goal + fatias com prova"]
         PL --> IM["/implant<br/>implementador → portões →<br/>revisão adversarial → correção"]
@@ -76,7 +76,7 @@ flowchart TD
     N -- não --> PP
 
     subgraph F3["3 · Entrega"]
-        PP["/pre-push<br/>roda o que o CI roda"] --> C3{{"✅ Você aprova<br/>o push"}}
+        PP["/pre-push<br/>roda o que o CI roda"] --> C3{{"Você aprova<br/>o push"}}
         C3 -- sim --> PU["push<br/>acompanha o CI até verde<br/>e atualiza a doc"]
     end
 
@@ -115,7 +115,7 @@ flowchart TD
     O["objetivo"] --> Q["quebra em frentes VERTICAIS<br/>(tela + lógica + dado)<br/>nunca em camadas"]
     Q --> OR["ordena: caminho mínimo usável<br/>→ o que enriquece → acessório"]
     OR --> SV["salva docs/sdd/mapa.md"]
-    SV --> C{{"✅ você aprova<br/>ordem e corte"}}
+    SV --> C{{"você aprova<br/>ordem e corte"}}
     C -- ajustar --> Q
     C -- ok --> F(["primeira frente"])
     classDef voce fill:#EE710E,stroke:#EE710E,color:#fff
@@ -127,7 +127,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     S["/spec<br/>lista de asserções verificáveis<br/>sucesso · falha · retry · borda"] --> D["dúvida técnica?<br/>decide e registra como<br/>decisão reversível"]
-    D --> C{{"✅ você aprova a spec<br/>o que entra e o que fica de fora"}}
+    D --> C{{"você aprova a spec<br/>o que entra e o que fica de fora"}}
     C -- ajustar --> S
     C -- ok --> P["/plan"]
     P --> GO["bloco goal<br/>resultado · pronto quando · NÃO é este goal"]
@@ -207,12 +207,12 @@ flowchart TD
     DN --> CO["corrige e commita"]
     CO --> RR["roda só o que estava vermelho"]
     RR --> R
-    R -- não --> C{{"✅ você aprova<br/>o push"}}
+    R -- não --> C{{"você aprova<br/>o push"}}
     C -- sim --> PU["push"]
     PU --> CI{"CI verde?"}
     CI -- "falhou: código" --> FX["conserta e sobe de novo"] --> CI
     CI -- "falhou: infraestrutura" --> RT["insiste / redispara"] --> CI
-    CI -- verde --> Z(["no ar ✅"])
+    CI -- verde --> Z(["no ar "])
     PU -.-> DOC["enquanto o CI roda:<br/>atualiza a doc<br/>(commit que vai no próximo push)"]
     classDef voce fill:#EE710E,stroke:#EE710E,color:#fff
     class C voce
