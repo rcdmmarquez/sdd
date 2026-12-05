@@ -245,3 +245,7 @@ Agentes incluídos: `implementador`, `revisor`, `tester`.
 ## Sugestões
 
 Achou um problema ou tem uma ideia? Abra uma [issue](https://github.com/rcdmmarquez/sdd/issues). Este repositório é mantido só pelo autor: pull requests não são aceitos.
+
+## Licença
+
+Uso permitido: baixar, instalar e usar. Modificar, redistribuir ou vender não é permitido. Veja [LICENSE](LICENSE).
