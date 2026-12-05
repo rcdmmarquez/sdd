@@ -1,0 +1,5 @@
+{
+  "name": "sdd",
+  "description": "Spec-Driven Development: /spec → /plan → /implant → /review → /code-review → /test → pre-push → push",
+  "version": "1.0.0"
+}
