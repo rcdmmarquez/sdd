@@ -211,7 +211,7 @@ do papel. Quem decide o modelo é `.claude/agents/*.md` — trocar lá é decis�
    f. FECHAR A FASE  rode, nesta ordem: (1) as guardas novas desta fase, (2) ⛒ **a suíte ACUMULADA
                      da frente** — todas as guardas criadas nas fases anteriores desta frente, não
                      só as do módulo tocado (é isto que pega o vizinho reaberto), (3) os portões de c.
-                     Verde → sobrescreve o progresso e **avança pra próxima fase. Fim de loop.**
+                     Verde → sobrescreve o progresso (com o `Próximo passo:` trocado pela 1ª ação da fase seguinte) e **avança pra próxima fase. Fim de loop.**
                      ⛔ Não abre segunda rodada de revisão na mesma fase.
                      ⛒ Vermelho na suíte acumulada NÃO é rodada nova de revisão: é conserto direto,
                      e a linha vermelha já diz qual mecanismo você reabriu.
@@ -274,7 +274,7 @@ por este arquivo, e frente que atravessa sessão sem ele volta do zero. Sete blo
 | **1. Estado** | data · último commit · a mesa (`git status -sb` + contagem) · banco (migrations pendentes) · produção tocada ou não | quem retoma precisa saber onde pisa antes de mexer |
 | **2. Por lote** | status (só as categorias abaixo) + achados do Revisor e dos Testers: aberto / fechado com o teste / não-reproduzível | é o estado do loop |
 | **3. ⛔ O que NÃO foi validado** | lista NOMEADA de portão que não rodou (build, browser, provedor real, suíte completa, advisors) | ⛔ **é o bloco mais importante do arquivo.** Doc que só conta vitória faz a sessão seguinte declarar pronto o que ninguém mediu |
-| **4. Retomada exata** | os COMANDOS, literais, por trilha — não a descrição deles | comando colável economiza a redescoberta inteira |
+| **4. Retomada exata** | primeira linha: **`Próximo passo:` UMA ação** (nasce do `## Próximo passo` do plano e é TROCADA a cada fase fechada); depois os COMANDOS, literais, por trilha — não a descrição deles | ⛔ sem o próximo passo, quem retoma depois de compactação ou de a máquina cair lê o estado inteiro e ainda não sabe o que fazer primeiro. Comando colável economiza a redescoberta inteira |
 | **5. Armadilhas deste ambiente** | o que quebrou de um jeito que nenhum comando revela (`npm run types` truncou o arquivo; reset concorrente derrubou o PostgREST; o CLI falha em telemetria e isso NÃO é falha do banco) | não-derivável puro — é o que só quem apanhou sabe |
 | **6. Autorizações vivas do dono** | o que ele já liberou pra homologação: número, conta, canal, volume, e as regras de uso | senão a sessão seguinte pede tudo de novo, ou pior, assume |
 | **7. Regras da mesa** | se o worktree é compartilhado: o que NÃO reverter, de quem é cada arquivo | ⛔ `git checkout --`/`reset`/`clean` numa mesa compartilhada apaga trabalho de outra sessão |
@@ -316,8 +316,8 @@ o caso**. Problema técnico difícil não é motivo — esgote teste, leitura, a
 
 SPEC, plano e progresso estão no repositório. Depois de compactar: **releia o bloco `goal`
 primeiro** — ele é a primeira coisa que a compactação come e a última que você percebe que perdeu.
-Depois o progresso, `git status -sb` + as guardas do módulo, e **continue do último estado
-registrado**. Não recomece; não declare pronto por não lembrar o que faltava.
+Depois o progresso — **a linha `Próximo passo:` do bloco 4 é por onde você recomeça** —, `git status -sb`
++ as guardas do módulo, e **continue do último estado registrado**. Não recomece; não declare pronto por não lembrar o que faltava.
 
 ## Não faça
 

@@ -109,8 +109,14 @@ Don't silently fill in ambiguous requirements. The spec's entire purpose is to s
 - Ask first: [...]
 - Never: [...]
 
-## Success Criteria
-[How we'll know this is done — specific, testable conditions]
+## Asserções (the core of the spec)
+A numbered list of verifiable assertions — not prose. Cover success, failure, retry, concurrency and legacy data where they apply.
+- A1. [observable behavior: given X, when Y, then Z]
+- A2. ...
+An assertion nobody knows how to verify is scope nobody understood: rewrite it or move it to Open Questions.
+
+## Fatos do repositório
+Every repository fact the spec relies on, with the command that measures it (in projects that support it, as a ```fato``` block). A fact that only describes a defect to be fixed is NOT a `fato` block — it goes in prose.
 
 ## Open Questions
 [Anything unresolved that needs human input]
@@ -142,7 +148,7 @@ With the validated spec, generate a technical implementation plan:
 
 > Follow `planning-and-task-breakdown` for the dependency-graph mapping and vertical-slicing mechanics behind these steps; it is the canonical source. The bullets above are a lightweight summary; if they ever diverge, `planning-and-task-breakdown` takes precedence.
 >
-> **Output convention:** Save the plan to `tasks/plan.md` and the task list to `tasks/todo.md`, per the `/plan` command convention. Create `tasks/` if it does not exist. Downstream commands (`/build`, etc.) expect these paths.
+> **Output convention:** the plan is ONE document, written by `/plan`, where the project says plans live (e.g. `docs/plans/AAAA-MM-DD-nome.md`). ⛔ No `tasks/todo.md`, no checklist file — the live task list lives in the session.
 
 The plan should be reviewable: the human should be able to read it and say "yes, that's the right approach" or "no, change X."
 
@@ -160,7 +166,7 @@ Break the plan into discrete, implementable tasks:
 
 **Task template:**
 ```markdown
-- [ ] Task: [Description]
+- Task: [Description]
   - Acceptance: [What must be true when done]
   - Verify: [How to confirm — test command, build, manual check]
   - Files: [Which files will be touched]
@@ -201,8 +207,9 @@ The spec is a living document, not a one-time artifact:
 
 Before proceeding to implementation, confirm:
 
-- [ ] The spec covers all six core areas
-- [ ] The human has reviewed and approved the spec
-- [ ] Success criteria are specific and testable
-- [ ] Boundaries (Always/Ask First/Never) are defined
-- [ ] The spec is saved to a file in the repository
+- The spec covers all six core areas
+- The core is a numbered list of verifiable assertions (success, failure, retry, concurrency, legacy data where they apply)
+- Every repository fact carries the command that measures it
+- Boundaries (Always/Ask First/Never) are defined
+- The human has reviewed and approved the spec
+- The spec is saved where the project says specs live

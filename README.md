@@ -242,6 +242,8 @@ Cada passo também roda sozinho:
 
 Agentes incluídos: `implementador`, `revisor`, `tester`.
 
+Hooks incluídos: todo pedido de implantação recebe o contrato do fluxo no próprio turno (`pedido-de-implantacao`), e uma resposta que diz "pronto" sem ter rodado nenhum portão é barrada (`feito-sem-portao`).
+
 ## Sugestões
 
 Achou um problema ou tem uma ideia? Abra uma [issue](https://github.com/rcdmmarquez/sdd/issues). Este repositório é mantido só pelo autor: pull requests não são aceitos.

@@ -15,7 +15,8 @@ Se ainda não houve brainstorming nesta conversa sobre o que vai ser construído
 ## O que a spec cobre
 
 1. **Objetivo** — o problema em linguagem de quem pediu, não de quem implementa
-2. **Critério de aceite** — por comportamento observável, nunca por arquivo tocado. É isto que fecha o loop de fix depois
+2. **Asserções — o miolo da spec.** Lista numerada (A1, A2…) de asserções verificáveis, por comportamento observável, nunca por arquivo tocado. Cubra sucesso, falha, retry, concorrência e dado legado onde couber. É isto que o `/plan` transforma em prova e o `/implant` fecha. ⛔ Asserção que ninguém sabe verificar = escopo que ninguém entendeu: reescreva ou mande pra perguntas abertas
+2b. **Fatos do repositório** — todo fato que a spec afirma sobre o código ou o banco vem com o comando que o mede (se o projeto tiver blocos ```fato```, nesse formato). Meça antes de escrever: fato inferido não entra. Fato que descreve um DEFEITO a consertar não vira bloco `fato` (ficaria verde provando o defeito) — vai em prosa
 3. **Estrutura** — quais módulos e rotas entram, seguindo a arquitetura que o projeto já tem
 4. **Estilo** — o `CLAUDE.md` do projeto já define; só registre desvio, se houver
 5. **Estratégia de teste** — o que vira teste automatizado e o que só se prova abrindo e usando

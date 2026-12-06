@@ -32,7 +32,9 @@ Before writing any code, operate in read-only mode:
 - Map dependencies between components
 - Note risks and unknowns
 
-**Do NOT write code during planning.** The output is a plan document saved to `tasks/plan.md` and a task list saved to `tasks/todo.md`, not implementation.
+**Do NOT write code during planning.** The output is ONE plan document (where it lives: see "Output Files"), not implementation. ⛔ No `tasks/todo.md`, no checklist file.
+
+Every repository fact you rely on goes into the plan's `## Fatos medidos` section **as you measure it**, with the command that produced it. A fact you only inferred is not a premise: it becomes the plan's first step ("measure X").
 
 ### Step 2: Identify the Dependency Graph
 
@@ -88,13 +90,15 @@ Each task follows this structure:
 **Description:** One paragraph explaining what this task accomplishes.
 
 **Acceptance criteria:**
-- [ ] [Specific, testable condition]
-- [ ] [Specific, testable condition]
+- [Specific, testable condition]
+- [Specific, testable condition]
+
+**Proof (declared BEFORE ordering the slices):** for each spec assertion this task closes, the named guard (test) or the execution (screen used, query run) that proves it. An assertion with no declared proof does not enter a slice.
 
 **Verification:**
-- [ ] Tests pass: [the repository's focused-test command]
-- [ ] Build succeeds: [the repository's build command]
-- [ ] Manual check: [description of what to verify]
+- Tests pass: [the repository's focused-test command]
+- Build succeeds: [the repository's build command]
+- Manual check: [description of what to verify]
 
 **Dependencies:** [Task numbers this depends on, or "None"]
 
@@ -118,10 +122,10 @@ Add explicit checkpoints:
 
 ```markdown
 ## Checkpoint: After Tasks 1-3
-- [ ] All tests pass
-- [ ] Application builds without errors
-- [ ] Core user flow works end-to-end
-- [ ] Review with human before proceeding
+- All tests pass
+- Application builds without errors
+- Core user flow works end-to-end
+- Review with human before proceeding
 ```
 
 ## Task Sizing Guidelines
@@ -144,55 +148,54 @@ If a task is L or larger, it should be broken into smaller tasks. An agent perfo
 
 ## Output Files
 
-- **Plan document:** Save the implementation plan to `tasks/plan.md`.
-- **Task list:** Save the checklist-style task list to `tasks/todo.md`.
-
-Create the `tasks/` directory if it does not exist. These paths are the convention expected by the `/build` command and other downstream tooling.
+- **One plan document.** Where it lives is the project's call: read the project's `CLAUDE.md` / `docs/README.md` first (e.g. `docs/plans/AAAA-MM-DD-nome.md`). Only if the project says nothing, use `docs/plans/AAAA-MM-DD-<name>.md`.
+- ⛔ **No `tasks/todo.md` and no checklist file.** A `- [ ]` box on disk rots: nobody comes back to tick it, and the doc starts lying about what is left. The live task list lives **in the session** (TaskCreate/TaskUpdate); the status per phase lives in `/implant`'s progress file, never in the plan.
 
 ## Plan Document Template
 
-```markdown
-# Implementation Plan: [Feature/Project Name]
+````markdown
+# Plano: [Feature/Project Name]
 
-## Overview
-[One paragraph summary of what we're building]
-
-## Architecture Decisions
-- [Key decision 1 and rationale]
-- [Key decision 2 and rationale]
-
-## Task List
-
-### Phase 1: Foundation
-- [ ] Task 1: ...
-- [ ] Task 2: ...
-
-### Checkpoint: Foundation
-- [ ] Tests pass, builds clean
-
-### Phase 2: Core Features
-- [ ] Task 3: ...
-- [ ] Task 4: ...
-
-### Checkpoint: Core Features
-- [ ] End-to-end flow works
-
-### Phase 3: Polish
-- [ ] Task 5: ...
-- [ ] Task 6: ...
-
-### Checkpoint: Complete
-- [ ] All acceptance criteria met
-- [ ] Ready for review
-
-## Risks and Mitigations
-| Risk | Impact | Mitigation |
-|------|--------|------------|
-| [Risk] | [High/Med/Low] | [Strategy] |
-
-## Open Questions
-- [Question needing human input]
+```goal
+resultado: <UMA frase, no observável — o que a PESSOA passa a conseguir fazer>
+pronto quando: <a evidência ÚNICA que fecha — qual asserção da spec, com guarda verde ou tela usada>
+⛔ NÃO é este goal: <o vizinho tentador, nomeado>
 ```
+
+## Fatos medidos
+| Fato | Como foi medido |
+|------|-----------------|
+| [fact the plan relies on] | `[command]` → [result] |
+
+## Decisões de arquitetura
+- [Decision and rationale]
+
+## Prova de cada asserção
+| Asserção da spec | Prova (guarda nomeada ou execução) | Fatia |
+|------------------|------------------------------------|-------|
+| [A1] | `tests/x.test.ts` › "[test name]" | 1 |
+
+## Fases
+
+### Fase 1: [name] (risco: banco/permissão/... ou baixo)
+- Fatia 1: [vertical slice] — aceite: [...] — prova: [...]
+- Fatia 2: ...
+
+**Checkpoint:** [what must be true before Phase 2 — tests, build, flow used]
+
+### Fase 2: ...
+
+## Riscos
+| Risco | Impacto | Mitigação |
+|-------|---------|-----------|
+| [Risk] | [Alto/Médio/Baixo] | [Strategy] |
+
+## Perguntas abertas (só negócio, pro dono)
+- [Question]
+
+## Próximo passo
+[ONE action — the first thing `/implant` does. `/implant` keeps this alive in its progress file, replacing it every phase.]
+````
 
 ## Parallelization Opportunities
 
@@ -224,12 +227,25 @@ When multiple agents or sessions are available:
 
 Before starting implementation, confirm:
 
-- [ ] Every task has acceptance criteria
-- [ ] Every task has a verification step
-- [ ] Task dependencies are identified and ordered correctly
-- [ ] No task touches more than ~5 files
-- [ ] Checkpoints exist between major phases
-- [ ] The human has reviewed and approved the plan
+- The plan opens with the `goal` block, all three lines filled
+- Every spec assertion has a declared proof, and sits in a slice
+- Every task has acceptance criteria and a verification step
+- Task dependencies are identified and ordered correctly (risk first)
+- No task touches more than ~5 files
+- Checkpoints exist between major phases
+- The human has reviewed and approved the plan
+
+**The 5-question test** — the written plan (not your context) must answer on its own:
+
+| Question | Answer lives in |
+|---|---|
+| What's the goal? | `goal` → `resultado` |
+| When is it done? | `goal` → `pronto quando` |
+| What do I know, and how? | `## Fatos medidos` |
+| Where am I going? | phases, slices, proof per assertion |
+| What do I do now? | `## Próximo passo` |
+
+An answer that only exists in your head does not count: the next session won't have it.
 
 ## See Also
 
