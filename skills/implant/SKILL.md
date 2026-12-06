@@ -7,7 +7,7 @@ description: Invocada SOMENTE pelo comando /implant ou pela skill `sdd` — não
 
 **Posição no fluxo:** `/spec` → `/plan` → **`/implant`** → `/code-review` → commit → push.
 
-⛔⛔ **Esta skill é GLOBAL da conta** (`~/.claude/skills/implant/`), não de um repositório. Ela vale
+⛔⛔ **Esta skill vem do plugin `sdd`** (instalado no nível do usuário), não de um repositório. Ela vale
 em qualquer projeto — e por isso **não presume nenhum comando, nenhuma pasta e nenhum arquivo de
 doc**. Quem descobre isso é a Fase 0, abaixo, medindo o projeto onde ela foi invocada.
 
@@ -23,7 +23,7 @@ abertura ao dono:
 | **Onde moram SPEC e plano** | o `CLAUDE.md`, senão `ls docs/specs docs/plans` | pergunte ao dono onde ele quer |
 | **Onde mora o registro de progresso** | idem | use `docs/handover/progresso-<frente>.md` e diga que escolheu isso |
 | **Se o projeto tem suíte de testes e como ela roda** | `npm test`/`pytest`/`cargo test`… + leia quantos **pulam** | sem suíte, toda prova vira execução manual declarada |
-| **Se o projeto tem agentes de papel** | `ls .claude/agents ~/.claude/agents` | pare: sem `implementador`/`revisor`/`tester` o loop não existe |
+| **Se os agentes de papel estão disponíveis** | vêm do plugin `sdd`: `sdd:implementador`, `sdd:revisor`, `sdd:tester` | pare: sem eles o loop não existe — reinstale o plugin |
 
 ⛒ **Exemplo real, do projeto onde esta skill nasceu (projeto de origem):** portões focais são
 `npx tsc --noEmit`, `npm run check`, os testes do módulo e `npm run fatos`; integração é
@@ -92,9 +92,9 @@ algo que a SPEC não cobre, isso vira **pergunta ao dono** ("a SPEC não diz X �
 |---|---|---|
 | **Dono** | o usuário | decide produto, autoriza efeito externo e migration destrutiva, valida no navegador |
 | **Orquestrador** | **você**, nesta sessão, em **Opus** | lê spec + plano, dispara as fatias, roda portões, dispara o review adversarial, **corrige os achados com a própria mão**, mantém progresso, encerra |
-| **Implementador** | `Agent(subagent_type:'implementador')` — `.claude/agents/implementador.md`, **Sonnet** | um brief por chamada; implementa, provas mutantes, portões focais, **limitações**. Até **3 em paralelo** |
-| **Revisor** | `Agent(subagent_type:'revisor')` — `.claude/agents/revisor.md`, **Opus, sem Edit/Write** | recebe SPEC + diff + testes + **uma dimensão**, nunca a defesa; tenta refutar; achados com reprodução |
-| **Tester** | `Agent(subagent_type:'tester')` — `.claude/agents/tester.md`, **sem Edit/Write, com navegador** | **usa a tela** sob UMA perspectiva; recebe SPEC + URL + credencial, nunca o diff; achados com passos + screenshot |
+| **Implementador** | `Agent(subagent_type:'sdd:implementador')` — `agents/implementador.md` do plugin sdd, **Sonnet** | um brief por chamada; implementa, provas mutantes, portões focais, **limitações**. Até **3 em paralelo** |
+| **Revisor** | `Agent(subagent_type:'sdd:revisor')` — `agents/revisor.md` do plugin sdd, **Opus, sem Edit/Write** | recebe SPEC + diff + testes + **uma dimensão**, nunca a defesa; tenta refutar; achados com reprodução |
+| **Tester** | `Agent(subagent_type:'sdd:tester')` — `agents/tester.md` do plugin sdd, **sem Edit/Write, com navegador** | **usa a tela** sob UMA perspectiva; recebe SPEC + URL + credencial, nunca o diff; achados com passos + screenshot |
 
 ### ⛔⛔ A ORDEM DO LOOP — palavras do dono (04/09/2026). NÃO parafraseie
 
@@ -131,7 +131,7 @@ dele, o dono rodou `/code-review` e **achou uma penca de erros e bugs**. Palavra
 | # | Mecanismo | Por que derruba o risco |
 |---|---|---|
 | **1** | ⛔ **A guarda vem ANTES do conserto** (Prove-It, `CLAUDE.md`). Todo achado crítico/importante vira primeiro um teste que **falha agora**, com o vermelho colado; só então o conserto | ⛒ O conserto passa a ser medido pelo **mutante do revisor**, não pelo meu. Sem isso, "corrigi" é opinião |
-| **2** | ⛔ **O revisor entrega o DEFEITO e a GUARDA, nunca a solução** (`.claude/agents/revisor.md`) | ⛒ É o que impede o conserto de herdar a forma do ataque dele. "Basta trocar X por Y" é o sinal — se aparecer no relatório do revisor, **ignore a sugestão** e escreva a guarda |
+| **2** | ⛔ **O revisor entrega o DEFEITO e a GUARDA, nunca a solução** (`agents/revisor.md` do plugin sdd) | ⛒ É o que impede o conserto de herdar a forma do ataque dele. "Basta trocar X por Y" é o sinal — se aparecer no relatório do revisor, **ignore a sugestão** e escreva a guarda |
 | **3** | ⛒ **A suíte da frente ACUMULA e roda inteira a cada fase** — não só as guardas do módulo tocado: todas as guardas criadas nas fases anteriores desta frente | ⛒ **É isto que pega o vizinho reaberto**, e pega em segundos. Reabrir um defeito já consertado deixa de ser invisível: fica vermelho |
 | **4** | ⛒ **Achado fechado sem guarda NÃO é achado fechado** | Ou vira guarda, ou entra **nomeado** no bloco 3 do progresso (`O que NÃO foi validado`). ⛔ Não existe terceira opção — foi assim que o loop antigo chegou em "tudo certo" com bug dentro |
 
@@ -156,7 +156,7 @@ trabalho, e o custo de rodada extra seria desperdício — que é exatamente a h
 com número em vez de sensação.
 
 ⛔⛔ **NUNCA passe `model:` na chamada do `Agent`.** O parâmetro **sobrepõe** o `model:` do arquivo
-do papel. Quem decide o modelo é `.claude/agents/*.md` — trocar lá é decisão do dono.
+do papel. Quem decide o modelo é `agents/*.md` do plugin sdd — trocar lá é decisão do dono.
 
 ## O loop — UMA rodada de revisão por fase
 
@@ -168,7 +168,7 @@ do papel. Quem decide o modelo é `.claude/agents/*.md` — trocar lá é decis�
 
    a. ÂNCORA         uma frase: em que esta fase aproxima o `resultado` do goal. Não soube → pare.
 
-   b. IMPLEMENTAR    Agent(subagent_type:'implementador') ← brief do plano.
+   b. IMPLEMENTAR    Agent(subagent_type:'sdd:implementador') ← brief do plano.
                      ⛒ Até **3 em paralelo**, numa mensagem só, SÓ quando as fatias são
                      independentes: arquivos disjuntos, sem migration, sem tocar o mesmo mecanismo.
                      ⛔ Uma só (sequencial) quando houver banco, dinheiro, auth, fila, RLS, ou dois
@@ -182,14 +182,14 @@ do papel. Quem decide o modelo é `.claude/agents/*.md` — trocar lá é decis�
                      código quebrado pro review.
 
    d. REVIEW         **Uma rodada, multi-agente, adversarial, Opus, em PARALELO** — numa mensagem só:
-      ADVERSARIAL    Agent(subagent_type:'revisor') × N, cada um com UMA dimensão, cegos entre si,
+      ADVERSARIAL    Agent(subagent_type:'sdd:revisor') × N, cada um com UMA dimensão, cegos entre si,
                      recebendo SPEC + plano + diff + testes, NUNCA a defesa do implementador.
                      As dimensões, por padrão (corte as que não se aplicam à fase):
                        1) correção, concorrência, caso de falha e retry
                        2) segurança, RLS, isolamento multi-tenant, vazamento de segredo
                        3) ⛒ contrato: a implementação atende a SPEC e o plano? o que ficou faltando?
                        4) qualidade das guardas: mutante que SOBREVIVE, guarda vazia, guarda muda
-                     Se a fase mexeu em tela: Agent(subagent_type:'tester') vai JUNTO, na mesma
+                     Se a fase mexeu em tela: Agent(subagent_type:'sdd:tester') vai JUNTO, na mesma
                      mensagem, com SPEC + URL + credencial autorizada — nunca o diff.
                      ⛔ Este é o `/code-review` DA FRENTE: ele confere código E se a implementação
                      atendeu plano+spec.

@@ -173,7 +173,7 @@ janela certa pra pagar a documentação, e é decisão do dono deste projeto
 
 1. **Dispare o acompanhamento do CI primeiro** (fase 4). Ele roda sozinho; você
    não fica parada olhando.
-2. **Invoque a skill `reconciliar-doc-e-grafo`** (global, `~/.claude/skills/`).
+2. **Invoque a skill `sdd:reconciliar-doc-e-grafo`** (do plugin `sdd`).
    ⛔ **Ela mesma decide se este projeto tem com o que reconciliar** — a Fase 0
    dela mede, e manda não fazer nada quando o projeto não tem convenção de doc.
    Não decida isso por ela, e ⛔ não invente um processo de documentação que
