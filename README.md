@@ -11,7 +11,9 @@ planeja, implanta, revisa, testa e sobe — parando só no que é decisão sua.
 /plugin install superpowers@claude-plugins-official
 ```
 
-(o `superpowers` é usado no brainstorming e no TDD). Atualizar depois: `/plugin marketplace update sdd`.
+(o `superpowers` é usado no brainstorming e no TDD). Atualizar depois: `/plugin marketplace update sdd` e `/plugin update sdd@sdd`, e reinicie o Claude Code.
+
+Instale no nível do usuário: vale em qualquer projeto e em qualquer conta logada nesta máquina.
 
 ## Usar
 
@@ -234,13 +236,13 @@ Cada passo também roda sozinho:
 | Comando | O que faz |
 |---|---|
 | `/spec` | Spec como lista de asserções verificáveis |
-| `/plan` | Plano que abre com o bloco `goal`, em fatias com prova declarada |
+| `/plan` | Plano que abre com o bloco `goal`, registra os fatos medidos, declara a prova de cada asserção e termina com o próximo passo |
 | `/implant` | Executa o plano fase a fase: implementador → portões → revisão adversarial → correção |
 | `/build-banco` | Implanta uma fatia de risco (banco, permissão, dinheiro, auth) |
 | `/test` | Testes de cenário sobre o que entrou |
 | `/pre-push` → `push` | Roda o que o CI roda, sobe, acompanha o CI e reconcilia a doc |
 
-Agentes incluídos: `implementador`, `revisor`, `tester`.
+Agentes incluídos: `sdd:implementador`, `sdd:revisor`, `sdd:tester`. As skills internas também levam o prefixo do plugin (`sdd:implant`, `sdd:push`…); os comandos acima você digita sem prefixo.
 
 Hooks incluídos: todo pedido de implantação recebe o contrato do fluxo no próprio turno (`pedido-de-implantacao`), e uma resposta que diz "pronto" sem ter rodado nenhum portão é barrada (`feito-sem-portao`).
 
