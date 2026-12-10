@@ -84,15 +84,15 @@ corte estão certos. É decisão de produto, é dela.
 
 ## Fase 2 — Cada frente, em sequência
 
-Para cada frente do mapa, nesta ordem, atualizando `estado.md` a cada passo. As skills deste pacote se chamam com o prefixo do plugin (`sdd:implant`, `sdd:push`…), e os agentes também (`sdd:implementador`, `sdd:revisor`, `sdd:tester`):
+Para cada frente do mapa, nesta ordem, atualizando `estado.md` a cada passo. As skills deste pacote se chamam SEM prefixo (`implant`, `push`…), e os agentes também (`implementador`, `revisor`, `tester`):
 
 | # | Passo | Skill | Observação |
 |---|---|---|---|
-| 1 | Spec | `sdd:spec-driven-development` | Lista de asserções verificáveis. ⛔ **Checkpoint 2 — a pessoa aprova a spec** (o que entra e o que fica de fora). Mostre só as asserções e as decisões de produto, não a spec inteira |
-| 2 | Plano | `sdd:planning-and-task-breakdown` | Abre com o bloco `goal`; fatias com prova declarada. Sem checkpoint — o plano é técnico |
-| 3 | Implantação | `sdd:implant` | Executa o plano até o `pronto quando`. Fatia de risco (banco, permissão, dinheiro, auth) pode ir por `sdd:incremental-implementation` |
-| 4 | Code review | `/code-review` do Claude Code | O `sdd:implant` já revisou por fase; este é o olhar final sobre a frente inteira. Todo achado aceito vira teste **antes** do conserto |
-| 5 | Testes de cenário | `sdd:testes-de-cenario` | Sobre o que acabou de entrar |
+| 1 | Spec | `spec-driven-development` | Lista de asserções verificáveis. ⛔ **Checkpoint 2 — a pessoa aprova a spec** (o que entra e o que fica de fora). Mostre só as asserções e as decisões de produto, não a spec inteira |
+| 2 | Plano | `planning-and-task-breakdown` | Abre com o bloco `goal`; fatias com prova declarada. Sem checkpoint — o plano é técnico |
+| 3 | Implantação | `implant` | Executa o plano até o `pronto quando`. Fatia de risco (banco, permissão, dinheiro, auth) pode ir por `incremental-implementation` |
+| 4 | Code review | `/code-review` do Claude Code | O `implant` já revisou por fase; este é o olhar final sobre a frente inteira. Todo achado aceito vira teste **antes** do conserto |
+| 5 | Testes de cenário | `testes-de-cenario` | Sobre o que acabou de entrar |
 | 6 | Commit | — | Um commit por frente, mensagem dizendo o que a pessoa passa a conseguir fazer. Rode os portões da seção SDD antes |
 
 Ao fechar a frente: marque `[x]` no estado, diga à pessoa **em uma linha** o que ela já pode
@@ -103,9 +103,9 @@ usar e como abrir, e siga para a próxima **sem perguntar "sigo?"**.
 
 ## Fase 3 — Entrega
 
-1. `sdd:pre-push` — roda o que o CI roda, sobre tudo que ainda não subiu.
+1. `pre-push` — roda o que o CI roda, sobre tudo que ainda não subiu.
 2. ⛔ **Checkpoint 3 — "Posso subir pro repositório remoto?"** Pergunta sozinha.
-3. `sdd:push` — sobe, acompanha o CI até verde, reconcilia a doc no tempo morto.
+3. `push` — sobe, acompanha o CI até verde, reconcilia a doc no tempo morto.
 
 Sem repositório remoto configurado: pare no commit local e diga como ligar um.
 

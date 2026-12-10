@@ -22,7 +22,7 @@ try {
 }
 const prompt = String(entrada.prompt ?? "");
 
-// Só o comando digitado: `/code-review` (com ou sem nível/alvo/bandeiras). `/code-review:code-review` do plugin também.
+// Só o comando digitado: `/code-review` (com ou sem nível/alvo/bandeiras). `/code-review:code-review` (plugin oficial) também.
 if (!/^\s*\/code-review(?::code-review)?(\s|$)/i.test(prompt)) process.exit(0);
 // `ultra` roda na nuvem, fora desta sessão — a fase não teria onde rodar.
 if (/^\s*\/code-review\S*\s+(?:\S+\s+)*ultra\b/i.test(prompt)) process.exit(0);

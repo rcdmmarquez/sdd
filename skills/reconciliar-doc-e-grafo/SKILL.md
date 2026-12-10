@@ -9,7 +9,7 @@ description: Invocada pela skill `push` (também dentro do `/sdd`), enquanto o C
 
 ## ⛔⛔ Fase 0 — esta skill é GLOBAL, e o projeto pode não ter nada disso
 
-**Ela vem do plugin `sdd` (nível do usuário), não do repositório.** Vale em todo projeto da
+**Ela vem do pacote `sdd` (`~/.claude/sdd`) (nível do usuário), não do repositório.** Vale em todo projeto da
 conta — e a maioria deles **não tem** a maquinaria descrita nas fases seguintes.
 
 ⛔ **Antes de qualquer outra coisa, meça o que este projeto oferece.** Não deduza

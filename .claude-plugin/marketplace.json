@@ -1,7 +1,0 @@
-{
-  "name": "sdd",
-  "owner": { "name": "rcdmmarquez" },
-  "plugins": [
-    { "name": "sdd", "source": "./", "description": "Fluxo SDD completo: skills, comandos e agentes (implementador, revisor, tester)" }
-  ]
-}

@@ -3,17 +3,19 @@
 Diga o que quer construir. O `/sdd` conduz do zero até o ar: quebra em frentes, escreve a spec,
 planeja, implanta, revisa, testa e sobe — parando só no que é decisão sua.
 
-## Instalar (cole no Claude Code)
+## Instalar (no terminal)
 
 ```
-/plugin marketplace add https://github.com/rcdmmarquez/sdd
-/plugin install sdd@sdd
-/plugin install superpowers@claude-plugins-official
+git clone https://github.com/rcdmmarquez/sdd ~/.claude/sdd && ~/.claude/sdd/instalar.sh
 ```
 
-(o `superpowers` é usado no brainstorming e no TDD). Atualizar depois: `/plugin marketplace update sdd` e `/plugin update sdd@sdd`, e reinicie o Claude Code.
-
-Instale no nível do usuário: vale em qualquer projeto e em qualquer conta logada nesta máquina.
+Liga as skills, comandos e agentes no nível do usuário **sem prefixo** (`/spec`, `/plan`, `/implant`,
+`/push`, `/pre-push`, `/sdd`…). ⛔ Não é plugin de propósito: plugin força o nome `sdd:<skill>`.
+Os hooks (`hooks/*.mjs`) entram à mão no `~/.claude/settings.json`: `pedido-de-implantacao.mjs` e
+`code-review-ci-banco.mjs` em `UserPromptSubmit`, `feito-sem-portao.mjs` em `Stop`.
+Precisa também de `/plugin install superpowers@claude-plugins-official` (brainstorming e TDD).
+Atualizar depois: `git -C ~/.claude/sdd pull`.
+Vale em qualquer projeto e em qualquer conta logada nesta máquina.
 
 ## Usar
 
@@ -242,7 +244,7 @@ Cada passo também roda sozinho:
 | `/test` | Testes de cenário sobre o que entrou |
 | `/pre-push` → `push` | Roda o que o CI roda, sobe, acompanha o CI e reconcilia a doc |
 
-Agentes incluídos: `sdd:implementador`, `sdd:revisor`, `sdd:tester`. As skills internas também levam o prefixo do plugin (`sdd:implant`, `sdd:push`…); os comandos acima você digita sem prefixo.
+Agentes incluídos: `implementador`, `revisor`, `tester`. Skills, comandos e agentes têm todos nome SEM prefixo (`implant`, `push`…).
 
 Hooks incluídos: todo pedido de implantação recebe o contrato do fluxo no próprio turno (`pedido-de-implantacao`), e uma resposta que diz "pronto" sem ter rodado nenhum portão é barrada (`feito-sem-portao`).
 
