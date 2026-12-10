@@ -1,6 +1,6 @@
 ---
 name: implant
-description: Invocada SOMENTE pelo comando /implant ou pela skill `sdd` — não dispare sozinha. É o 3º passo do fluxo (/spec → /plan → /implant): recebe um PLANO já escrito e o executa fase a fase — implementadores Sonnet (até 3 em paralelo) → portões → UMA rodada de review adversarial multi-agente Opus por dimensão (+ tester na mesma janela) → o próprio Opus corrige todos os achados → avança pra próxima fase, fim de loop. No fim, um segundo e último review adversarial sobre a implantação INTEIRA. Não escreve spec nem plano; se faltarem, para e manda rodar /spec e /plan.
+description: Invocada SOMENTE pelo comando /implant ou pela skill `sdd` — não dispare sozinha. É o 3º passo do fluxo (/spec → /plan → /implant): recebe um PLANO já escrito e o executa fase a fase — implementadores Sonnet (até 3 em paralelo) → portões → checagem CI + banco do zero → UMA rodada de review adversarial multi-agente Opus por dimensão (+ tester na mesma janela) → o próprio Opus corrige todos os achados → avança pra próxima fase, fim de loop. No fim, um segundo e último review adversarial sobre a implantação INTEIRA. Não escreve spec nem plano; se faltarem, para e manda rodar /spec e /plan.
 ---
 
 # /implant — executar o plano em loop até evidência
@@ -181,6 +181,15 @@ do papel. Quem decide o modelo é `agents/*.md` do plugin sdd — trocar lá é 
                      npm run fatos. Cole a saída. Vermelho aqui você conserta AGORA — não manda
                      código quebrado pro review.
 
+   c2. CI + BANCO    ⛔ **Ordem do dono (10/12/2026).** Execute
+       DO ZERO       `../../referencias/checagem-ci-e-banco-do-zero.md` (a partir do
+                     diretório base desta skill = raiz do plugin sdd) sobre os arquivos DESTA fase: cada passo de cada workflow do repositório — este diff o
+                     deixaria vermelho? (formatação, partição do tsc, guardas de repositório, suíte
+                     `-pg` fora da lista do workflow, migration que só aplica na produção, privilégio
+                     do service_role, ordem de timestamp…). Cole a tabela do passo 4 de lá.
+                     Vermelho = conserto AGORA, como em c. `não rodado`/`inferido por leitura` ficam
+                     escritos assim e vão pro bloco 3 do progresso.
+
    d. REVIEW         **Uma rodada, multi-agente, adversarial, Opus, em PARALELO** — numa mensagem só:
       ADVERSARIAL    Agent(subagent_type:'sdd:revisor') × N, cada um com UMA dimensão, cegos entre si,
                      recebendo SPEC + plano + diff + testes, NUNCA a defesa do implementador.
@@ -189,6 +198,7 @@ do papel. Quem decide o modelo é `agents/*.md` do plugin sdd — trocar lá é 
                        2) segurança, RLS, isolamento multi-tenant, vazamento de segredo
                        3) ⛒ contrato: a implementação atende a SPEC e o plano? o que ficou faltando?
                        4) qualidade das guardas: mutante que SOBREVIVE, guarda vazia, guarda muda
+                     (CI e banco do zero NÃO são dimensão de revisor: já foram checados em c2.)
                      Se a fase mexeu em tela: Agent(subagent_type:'sdd:tester') vai JUNTO, na mesma
                      mensagem, com SPEC + URL + credencial autorizada — nunca o diff.
                      ⛔ Este é o `/code-review` DA FRENTE: ele confere código E se a implementação
@@ -218,6 +228,10 @@ do papel. Quem decide o modelo é `agents/*.md` do plugin sdd — trocar lá é 
 
 2. INTEGRAR   npm run test (e LEIA quantos pularam) · npm run build (não com o dev no ar) ·
               o advisor de segurança do banco se tocou banco.
+              ⛔ + a checagem CI + BANCO DO ZERO (mesmo arquivo de 1c2) sobre o diff INTEIRO da
+              frente — a fase via só o pedaço dela; suíte -pg, migration e partição do tsc se
+              cruzam entre fases. Se a frente tem migration, peça ao dono a aplicação da fila num
+              banco vazio (é a única prova MEDIDA); sem o ok dele, escreva `inferido por leitura`.
 
 3. REVIEW     ⛒ **O segundo e ÚLTIMO — sobre TODA a implantação, não sobre a última fase.**
    FINAL      Mesmo padrão: revisores Opus adversariais em paralelo, por dimensão, cegos entre si,
@@ -323,6 +337,7 @@ Depois o progresso — **a linha `Próximo passo:` do bloco 4 é por onde você 
 
 - Não escreva SPEC nem plano — é `/spec` e `/plan`.
 - Não commite nem pushe — o dono decide (commit à mão, e a skill `push`).
+- ⛔ Não feche fase nem frente sem a checagem CI + banco do zero (1c2 e 2) colada.
 - Não toque em arquivo que já estava modificado na mesa e não é da frente — pergunte de quem é.
 - ⛔ Não abra segunda rodada de revisão na mesma fase. Uma rodada, corrige, avança.
 - ⛔ Não escreva o lote você mesmo — isso é do Implementador. Você só escreve o **conserto** dos
